@@ -1,0 +1,168 @@
+{
+  "note": "Local copies of the pages and documents the packs cite, as read on the retrieved date. Paths are relative to sources/. Check with scripts/verify_sources.py.",
+  "files": [
+    {
+      "path": "gh/gra_paye_2026.html",
+      "url": "https://gra.gov.gh/domestic-tax/tax-types/paye/",
+      "retrieved": "2026-11-05",
+      "sha256": "f047e0ec3cb2f69aa0f6a3fdd02fa63d76735354edf9b16250664e62169a4502",
+      "bytes": 160772,
+      "kind": "official page",
+      "describes": "Ghana Revenue Authority PAYE page, resident bands for Year of Assessment 2026"
+    },
+    {
+      "path": "ke/kra_paye.html",
+      "url": "https://www.kra.go.ke/individual/filing-paying/types-of-taxes/paye",
+      "retrieved": "2026-11-05",
+      "sha256": "a1e75b08af44521dd9cc983cf8cf900f012817732255d0629dd8ea809ce5b1dd",
+      "bytes": 112338,
+      "kind": "official page",
+      "describes": "KRA PAYE page: bands, personal relief, deductible items"
+    },
+    {
+      "path": "ke/kra_housing_levy_notice_2099.html",
+      "url": "https://www.kra.go.ke/news-center/public-notices/2099-collection-of-the-affordable-housing-levy-by-kenya-revenue-authority",
+      "retrieved": "2026-11-05",
+      "sha256": "be9dfe9ab4d2132b73417f1b5d17967185f939b2079c8b0c22e93b088c223e0c",
+      "bytes": 96679,
+      "kind": "official page",
+      "describes": "KRA public notice 2099, Affordable Housing Levy"
+    },
+    {
+      "path": "ke/sha_premium_rates.html",
+      "url": "https://sha.go.ke/premium-rates",
+      "retrieved": "2026-11-05",
+      "sha256": "2ed7d55a142f062133369d1510ae72d993b3a2dee6be526f6fa4b3697f9147d6",
+      "bytes": 91321,
+      "kind": "official page",
+      "describes": "Social Health Authority premium rates"
+    },
+    {
+      "path": "ke/nssf_year4_notice_2026.pdf",
+      "url": "https://gaa.go.ke/sites/default/files/2026-02/Notice%20To%20Employers%20%E2%80%94%20Year%204%20%282026%29%20NSSF%20Contribution%20Rates%20.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "8704db41ed1759587cba86936d3bf1ff7cd84d9072aac1472a9f22bcb91fbfaf",
+      "bytes": 162381,
+      "kind": "copy of the NSSF's notice, hosted on a government site (gaa.go.ke); image-only PDF",
+      "describes": "NSSF Notice to Employers, Year 4 (2026) contribution rates"
+    },
+    {
+      "path": "ng/nigeria_tax_act_2025_gazette_copy.pdf",
+      "url": "https://ait.live/wp-content/uploads/2026/01/Final-Approved-Copy-for-Print-NIGERIA-TAX-ACT-2025.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "41abf6887bc58a3c97116fd9a048aa91ad49c1cab156f39065a58401c0fce94f",
+      "bytes": 598389,
+      "kind": "third-party host of the gazette text",
+      "describes": "Nigeria Tax Act 2025 (Act No. 7 of 2025)"
+    },
+    {
+      "path": "ng/pension_reform_act_2014_gazetted_copy.pdf",
+      "url": "http://ngfrepository.org.ng:8080/jspui/bitstream/123456789/968/1/PENSION%20REFORM%20ACT%202014%20-%20GAZETTED%20COPY.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "38ca11505306cd8899ccf2d2891d0e850295c271d1f747bb7d19f05e5d31d0b1",
+      "bytes": 1226742,
+      "kind": "National Assembly repository copy; scanned pages, no text layer",
+      "describes": "Pension Reform Act 2014 (Act No. 4 of 2014)"
+    },
+    {
+      "path": "ng/topeadebayo_nta_commentary.pdf",
+      "url": "https://topeadebayolp.com/wp-content/uploads/2025/07/Nigeria-Tax-Act-2025.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "db06291df607a07606c83b31222d927b9e5296fea7e2a714ae1504d3163e9d92",
+      "bytes": 3946593,
+      "kind": "law-firm commentary (secondary, not the Act)",
+      "describes": "Tope Adebayo LP, 'Nigeria Tax Act, 2025: An Outlook of Income and Profit Taxation'; used only for a worked example"
+    },
+    {
+      "path": "ug/ura_paye_rates.html",
+      "url": "https://ura.go.ug/en/domestic-taxes/paye-rates/",
+      "retrieved": "2026-11-05",
+      "sha256": "2b6fda50c3a12d6c83398b50ed62a7991bcf37cc888981a31de7ea35d6eea942",
+      "bytes": 399755,
+      "kind": "official page",
+      "describes": "URA PAYE rates page after the Income Tax (Amendment) Act 2026"
+    },
+    {
+      "path": "gm/gra_paye_brochure.pdf",
+      "url": "https://gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1",
+      "retrieved": "2026-11-05",
+      "sha256": "289fde30ed14f89f46f1c1dbbb875df723c7b8bfa87dadfb4c1f09a7fd161460",
+      "bytes": 165101,
+      "kind": "official brochure",
+      "describes": "GRA Employment Income Tax (PAYE) Brochure, PDF created 2026-03-18"
+    },
+    {
+      "path": "gm/gra_personal_income_tax_brochure_2023.pdf",
+      "url": "https://gra.gm/download-file/8d0cd78a-d217-11ed-9b31-029254d29bb1",
+      "retrieved": "2026-11-05",
+      "sha256": "f81f51d46f2475c7cd531a8a51a221b914e4bbc1b14147b58945f7e3c8e021b3",
+      "bytes": 133964,
+      "kind": "official brochure (older bands)",
+      "describes": "GRA Personal Income Tax brochure, PDF created 2023-08-21; shows the earlier D24,000 threshold"
+    },
+    {
+      "path": "ke/nssf_year4_notice_2026.ocr.txt",
+      "url": null,
+      "retrieved": "2026-11-05",
+      "sha256": "5cac21525f7ba335f9069dea228c4082d9ccb2c76d8113cb3be8f9cee9633a66",
+      "bytes": 3148,
+      "kind": "OCR text of ke/nssf_year4_notice_2026.pdf made with liteparse (Tesseract, 300 dpi); may contain errors and dropped words, the PDF is the source",
+      "describes": "Searchable text of the scanned document"
+    },
+    {
+      "path": "ng/pension_reform_act_2014_gazetted_copy.ocr.txt",
+      "url": null,
+      "retrieved": "2026-11-05",
+      "sha256": "f852a30f13d134aebb4a8b7d1372e2dadc8d45eeeb188a170ddf4f0e9e589a44",
+      "bytes": 200832,
+      "kind": "OCR text of ng/pension_reform_act_2014_gazetted_copy.pdf made with liteparse (Tesseract, 300 dpi); may contain errors and dropped words, the PDF is the source",
+      "describes": "Searchable text of the scanned document"
+    },
+    {
+      "path": "sn/cgi_annote_2025_10.pdf",
+      "url": "https://coinrh.sn/wp-content/uploads/2026/07/cgi-annote-octobre-2025_compress.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "cce5787330e35558cc1d8acfe3b5b26f53a897279568806956616c2dc240c8fa",
+      "bytes": 3129930,
+      "kind": "third-party host of the 'CGI annoté' (October 2025 edition, includes Loi 2025-17)",
+      "describes": "Senegal Code général des impôts, October 2025. Arts. 168, 173, 174, 182, 265-267 and 282 compared word for word with the January 2025 edition published by the DGID (https://www.dgid.sn/storage/docs/CGI-2025.pdf, the first edition read, since replaced in sources/ by this one): identical apart from a bracket character in art. 168."
+    },
+    {
+      "path": "sn/lfi_2026_jo7873.ocr.txt",
+      "url": "https://www.vie-publique.sn/docs/66e68dbe-8a18-4980-be2b-81f0ec0c3d69/JO-7873-du-08-janvier-2026-numero-special.pdf",
+      "retrieved": "2026-11-05",
+      "sha256": "c771fff317c3f606a04a5f27dba3799c8771c5d7ea07df30a0fd1652745c516d",
+      "bytes": 195124,
+      "kind": "OCR text (liteparse, Tesseract French) of Journal officiel n° 7873 of 8 January 2026, Loi n° 2025-19 of 22 December 2025 (LFI 2026); poor-quality scan, may contain errors",
+      "describes": "Read to see whether the LFI 2026 amends the income tax articles: its 25 articles are budget authorisations plus one export duty on cashew nuts; none amends the CGI income tax articles"
+    },
+    {
+      "path": "sn/JO-7873-du-08-janvier-2026-numero-special.pdf",
+      "url": "https://www.vie-publique.sn/docs/66e68dbe-8a18-4980-be2b-81f0ec0c3d69/JO-7873-du-08-janvier-2026-numero-special.pdf",
+      "retrieved": "2026-11-05",
+      "stored": false,
+      "sha256": "da84585837a1681072462bdeac515ad9d42d3c5279c86c39919c1a26e248d224",
+      "bytes": 18727125,
+      "kind": "original PDF not stored (18.7 MB); the hash identifies the file the OCR text was made from",
+      "describes": "Journal officiel n° 7873, 8 January 2026"
+    },
+    {
+      "path": "gm/sage_gambia_tax_changes_2025.html",
+      "url": "https://communityhub.sage.com/za/sage-payroll-professional/f/announcements/240041/gambia-tax-changes-effective-1-january-2025",
+      "retrieved": "2026-11-05",
+      "sha256": "f8f21ed122b2d408b189b99f2804cd92684673236943d47e49c87fbdee231701",
+      "bytes": 116038,
+      "kind": "payroll vendor announcement (secondary); the table is an image",
+      "describes": "States the 2025 Budget speech changed the Gambian income tax table effective 01 January 2025"
+    },
+    {
+      "path": "sn/cleiss_senegal_cotisations.html",
+      "url": "https://www.cleiss.fr/docs/cotisations/senegal.html",
+      "retrieved": "2026-11-05",
+      "sha256": "40c7744d67bb1c4ec2b5ca5f32febbfe6272b732b32dc2d308f4ce9a559d3e36",
+      "bytes": 9928,
+      "kind": "secondary: French public body's summary of Senegalese contributions as at 1 January 2026",
+      "describes": "IPRES, CSS and health-insurance rates and ceilings; not the Senegalese authority"
+    }
+  ]
+}
