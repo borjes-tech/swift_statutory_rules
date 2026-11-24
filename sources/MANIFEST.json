@@ -2,6 +2,15 @@
   "note": "Local copies of the pages and documents the packs cite, as read on the retrieved date. Paths are relative to sources/. Check with scripts/verify_sources.py.",
   "files": [
     {
+      "path": "gm/gra_income_tax_table_2025.pdf",
+      "url": "https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1",
+      "retrieved": "2026-11-23",
+      "sha256": "9a5b1e35c0ef8396b86ca70673fc8f5e629b996beaab6decf8f3ee56c6f0dfa5",
+      "bytes": 8802260,
+      "kind": "official income tax table",
+      "describes": "GRA Income Tax Table 2025 for monthly and half-monthly paid employees; 695 pages"
+    },
+    {
       "path": "gh/gra_paye_2026.html",
       "url": "https://gra.gov.gh/domestic-tax/tax-types/paye/",
       "retrieved": "2026-11-05",

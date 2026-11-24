@@ -17,6 +17,13 @@ Two files side by side:
 
 See `countries/example/` for a complete pack and `schemas/tax_rule.schema.json` for the format.
 
+## Package for Aether or another consumer
+
+Run `just package` to create `build/tax_rule_packs.zip`. The archive preserves the directory layout
+under `countries/` and includes each complete rule pack's `.json` definition and matching `.cel`
+expression. Incomplete stubs are skipped. To choose another output path, run
+`just package path/to/tax_rule_packs.zip`.
+
 ## Sources and what a test proves
 
 * `source` in each pack cites the law or notice. `source_files` lists the saved copy of it under
