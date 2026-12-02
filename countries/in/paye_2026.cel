@@ -1,0 +1,2 @@
+// IN new-regime income tax for one period: annualise the pay, less the standard deduction, tax by band, cap at the income above the rebate limit (section 87A with marginal relief), add cess, share back over the periods.
+min(bracket(max(taxable * periods_per_year - standard_deduction, 0), brackets), max(max(taxable * periods_per_year - standard_deduction, 0) - rebate_limit, 0)) * (1 + cess) / periods_per_year

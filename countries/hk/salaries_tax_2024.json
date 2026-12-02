@@ -1,0 +1,86 @@
+{
+  "id": "hk.salaries_tax.2024_r2",
+  "country": "hk",
+  "kind": "income_tax",
+  "currency": "HKD",
+  "valid_from": "2024-04-01",
+  "valid_to": "2026-03-31",
+  "source": "Inland Revenue Department, Hong Kong, Brief Guide to Salaries Tax 2025/26 (https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf), read 2026-12-02. Progressive rates 2% 6% 10% 14% 17% on net chargeable income (income less deductions less allowances). Tax is capped at the standard rate on net income without allowances: 15% on the first 5,000,000 and 16% above (2024/25 onwards). Basic allowance 132,000 (2024/25 and 2025/26). Not modelled: the tax reduction (a per-year cap applied at assessment, not at monthly withholding), married person, child and dependant allowances, MPF deductions; pass taxable pay after MPF.",
+  "source_files": [
+    "hk/ird_brief_guide_2025_26.pdf"
+  ],
+  "verified": true,
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "constants": {
+    "brackets": [
+      [
+        50000,
+        0.02
+      ],
+      [
+        100000,
+        0.06
+      ],
+      [
+        150000,
+        0.1
+      ],
+      [
+        200000,
+        0.14
+      ],
+      [
+        null,
+        0.17
+      ]
+    ],
+    "standard_brackets": [
+      [
+        5000000,
+        0.15
+      ],
+      [
+        null,
+        0.16
+      ]
+    ],
+    "allowance_annual": 132000
+  },
+  "tests": [
+    {
+      "name": "monthly 10000",
+      "inputs": {
+        "taxable": 10000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00"
+    },
+    {
+      "name": "monthly 20000",
+      "inputs": {
+        "taxable": 20000,
+        "periods_per_year": 12
+      },
+      "expect": "400.00"
+    },
+    {
+      "name": "monthly 120000",
+      "inputs": {
+        "taxable": 120000,
+        "periods_per_year": 12
+      },
+      "expect": "17030.00"
+    },
+    {
+      "name": "monthly 1000000",
+      "inputs": {
+        "taxable": 1000000,
+        "periods_per_year": 12
+      },
+      "expect": "155833.33"
+    }
+  ]
+}

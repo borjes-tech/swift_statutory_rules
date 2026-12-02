@@ -1,0 +1,2 @@
+// EG income tax for one period: annualise the taxable pay, take off the annual personal exemption, apply the bands, share back over the periods.
+bracket(max(taxable * periods_per_year - exemption_annual, 0), brackets) / periods_per_year

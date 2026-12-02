@@ -1,0 +1,76 @@
+{
+  "id": "id.pph21.2022",
+  "country": "id",
+  "kind": "income_tax",
+  "currency": "IDR",
+  "valid_from": "2022-01-01",
+  "source": "Undang-Undang 7/2021 (HPP), Pasal 17(1)(a), read 2026-12-02 from the Wikisource transcription: 5% to 60,000,000; 15% to 250,000,000; 25% to 500,000,000; 30% to 5,000,000,000; 35% above, from tax year 2022. PMK 168/2023 (Finance Ministry) confirms the 5/15/25% worked examples, the biaya jabatan (5% of gross, at most 6,000,000 a year or 500,000 a month) and PTKP of 54,000,000 for the taxpayer (plus 4,500,000 if married and per dependant). Pass taxable pay after PTKP, biaya jabatan and pension contributions. Not modelled: the monthly TER method of PMK 168/2023 (TER rate on gross for January to November, then this annual calculation in December less tax already withheld).",
+  "verified": true,
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "constants": {
+    "brackets": [
+      [
+        60000000,
+        0.05
+      ],
+      [
+        250000000,
+        0.15
+      ],
+      [
+        500000000,
+        0.25
+      ],
+      [
+        5000000000,
+        0.3
+      ],
+      [
+        null,
+        0.35
+      ]
+    ],
+    "relief_annual": 0
+  },
+  "tests": [
+    {
+      "name": "monthly 10000000",
+      "inputs": {
+        "taxable": 10000000,
+        "periods_per_year": 12
+      },
+      "expect": "1000000.00"
+    },
+    {
+      "name": "monthly 20000000",
+      "inputs": {
+        "taxable": 20000000,
+        "periods_per_year": 12
+      },
+      "expect": "2500000.00"
+    },
+    {
+      "name": "monthly 50000000",
+      "inputs": {
+        "taxable": 50000000,
+        "periods_per_year": 12
+      },
+      "expect": "10333333.33"
+    },
+    {
+      "name": "monthly 200000000",
+      "inputs": {
+        "taxable": 200000000,
+        "periods_per_year": 12
+      },
+      "expect": "55333333.33"
+    }
+  ],
+  "source_files": [
+    "id/pmk_168_2023.pdf",
+    "id/uu_7_2021_wikisource.html"
+  ]
+}

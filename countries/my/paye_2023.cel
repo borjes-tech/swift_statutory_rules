@@ -1,0 +1,2 @@
+// MY income tax for one period: annualise the chargeable income, apply the bands, less the RM400 rebate when the annual amount is at most the rebate limit, share back over the periods.
+max(bracket(taxable * periods_per_year, brackets) - (taxable * periods_per_year <= rebate_limit ? rebate : 0), 0) / periods_per_year

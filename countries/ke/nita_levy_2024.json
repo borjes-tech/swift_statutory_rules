@@ -1,0 +1,22 @@
+{
+  "id": "ke.nita_levy.2024_r1",
+  "country": "ke",
+  "kind": "levy",
+  "currency": "KES",
+  "valid_from": "2024-01-01",
+  "source": "NOT VERIFIED AGAINST A SAVED COPY. National Industrial Training Authority (NITA), levy pages nita.go.ke/our-services/levy-inspectorate.html and the NITA FAQ nita.go.ke/faq-s/99-nita-services, read through a web search on 2026-12-01: the training levy is KShs 50 per employee per month, paid by the employer and not deducted from pay. The Industrial Training (Training Levy) Order, Legal Notice 113 of 2007 (kenyalaw.org), is worded as 600 shillings per employee per year, which is the same yearly amount; which of the two wordings is in force was not settled. The page itself was not saved, so this pack stays unverified until a copy is added under source_files. Hotel and restaurant employers pay a separate levy and are exempt.",
+  "source_files": [],
+  "verified": false,
+  "inputs": [],
+  "constants": {
+    "monthly_levy": 50
+  },
+  "tests": [
+    {
+      "name": "one employee, one month",
+      "inputs": {},
+      "expect": "50.00",
+      "origin": "calculated"
+    }
+  ]
+}

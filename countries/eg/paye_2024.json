@@ -1,0 +1,80 @@
+{
+  "id": "eg.paye.2024_r2",
+  "country": "eg",
+  "kind": "income_tax",
+  "currency": "EGP",
+  "valid_from": "2024-03-01",
+  "source": "UNCONFIRMED. Bands from PwC Worldwide Tax Summaries (reviewed 17 Aug 2026) and Deloitte Middle East (4 Apr 2024, Law 7 of 2024; employees from March 2024): nil to 40,000; 10% to 55,000; 15% to 70,000; 20% to 200,000; 22.5% to 400,000; 25% to 1,200,000; 27.5% above. Annual salary exemption 20,000. Neither page says whether the exemption comes off income before the bands (taken that way here, as Egyptian payroll practice does, but not read from the law; r1 took it off the tax). Pass taxable pay after employee social insurance, which is a separate rule not written.",
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "verified": false,
+  "constants": {
+    "brackets": [
+      [
+        40000,
+        0
+      ],
+      [
+        55000,
+        0.1
+      ],
+      [
+        70000,
+        0.15
+      ],
+      [
+        200000,
+        0.2
+      ],
+      [
+        400000,
+        0.225
+      ],
+      [
+        1200000,
+        0.25
+      ],
+      [
+        null,
+        0.275
+      ]
+    ],
+    "exemption_annual": 20000
+  },
+  "tests": [
+    {
+      "name": "monthly 3000",
+      "inputs": {
+        "taxable": 3000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00"
+    },
+    {
+      "name": "monthly 5000",
+      "inputs": {
+        "taxable": 5000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00"
+    },
+    {
+      "name": "monthly 10000",
+      "inputs": {
+        "taxable": 10000,
+        "periods_per_year": 12
+      },
+      "expect": "812.50"
+    },
+    {
+      "name": "monthly 50000",
+      "inputs": {
+        "taxable": 50000,
+        "periods_per_year": 12
+      },
+      "expect": "9979.17"
+    }
+  ]
+}

@@ -9,6 +9,8 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+# Output from `just package`.
+build/tax_rule_packs.zip
 develop-eggs/
 dist/
 downloads/

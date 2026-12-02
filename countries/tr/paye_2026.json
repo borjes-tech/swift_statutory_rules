@@ -1,0 +1,72 @@
+{
+  "id": "tr.paye.2026",
+  "country": "tr",
+  "kind": "income_tax",
+  "currency": "TRY",
+  "valid_from": "2026-01-01",
+  "source": "UNCONFIRMED, wage income tax tariff for 2026 as shown by alomaliye.com (Resmi Gazete no. 33124, 5th repeat, 31 Dec 2025, Gelir Vergisi Genel Tebli\u011fi 332) and Bloomberg HT; the gazette itself and GIB were not read. 15% to 190,000; 20% to 400,000; 27% to 1,500,000; 35% to 5,300,000; 40% above. Turkey withholds cumulatively through the year on the cumulative base, so this annualised form is wrong in later months (an employee on a rising salary crosses a bracket mid-year). The minimum-wage income tax exemption is not modelled.",
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "verified": false,
+  "constants": {
+    "brackets": [
+      [
+        190000,
+        0.15
+      ],
+      [
+        400000,
+        0.2
+      ],
+      [
+        1500000,
+        0.27
+      ],
+      [
+        5300000,
+        0.35
+      ],
+      [
+        null,
+        0.4
+      ]
+    ],
+    "relief_annual": 0
+  },
+  "tests": [
+    {
+      "name": "monthly 15000",
+      "inputs": {
+        "taxable": 15000,
+        "periods_per_year": 12
+      },
+      "expect": "2250.00"
+    },
+    {
+      "name": "monthly 30000",
+      "inputs": {
+        "taxable": 30000,
+        "periods_per_year": 12
+      },
+      "expect": "5208.33"
+    },
+    {
+      "name": "monthly 100000",
+      "inputs": {
+        "taxable": 100000,
+        "periods_per_year": 12
+      },
+      "expect": "23875.00"
+    },
+    {
+      "name": "monthly 500000",
+      "inputs": {
+        "taxable": 500000,
+        "periods_per_year": 12
+      },
+      "expect": "164791.67"
+    }
+  ]
+}
