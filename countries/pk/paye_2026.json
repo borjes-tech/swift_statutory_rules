@@ -4,6 +4,7 @@
   "kind": "income_tax",
   "currency": "PKR",
   "valid_from": "2025-07-01",
+  "valid_to": "2026-06-30",
   "source": "UNCONFIRMED, written from recollection and not yet checked against the source: Pakistan FBR salaried individual slabs, tax year 2026 (https://www.fbr.gov.pk). The 9% surcharge for taxable income above 10 million is not modelled.",
   "verified": false,
   "inputs": [

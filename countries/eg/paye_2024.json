@@ -1,15 +1,15 @@
 {
-  "id": "eg.paye.2024",
+  "id": "eg.paye.2024_r2",
   "country": "eg",
   "kind": "income_tax",
   "currency": "EGP",
-  "valid_from": "2024-07-01",
-  "source": "UNCONFIRMED, written from recollection and not yet checked against the source: Egypt unified income tax law, annual salary bands (https://www.eta.gov.eg). Personal exemption of 20,000 a year is subtracted after tax as a relief here, but in law it is deducted from income first: check the order. Social insurance (11% employee) is a separate rule not yet written.",
-  "verified": false,
+  "valid_from": "2024-03-01",
+  "source": "UNCONFIRMED. Bands from PwC Worldwide Tax Summaries (reviewed 17 Aug 2026) and Deloitte Middle East (4 Apr 2024, Law 7 of 2024; employees from March 2024): nil to 40,000; 10% to 55,000; 15% to 70,000; 20% to 200,000; 22.5% to 400,000; 25% to 1,200,000; 27.5% above. Annual salary exemption 20,000. Neither page says whether the exemption comes off income before the bands (taken that way here, as Egyptian payroll practice does, but not read from the law; r1 took it off the tax). Pass taxable pay after employee social insurance, which is a separate rule not written.",
   "inputs": [
     "taxable",
     "periods_per_year"
   ],
+  "verified": false,
   "constants": {
     "brackets": [
       [
@@ -41,7 +41,7 @@
         0.275
       ]
     ],
-    "relief_annual": 20000
+    "exemption_annual": 20000
   },
   "tests": [
     {
@@ -66,7 +66,7 @@
         "taxable": 10000,
         "periods_per_year": 12
       },
-      "expect": "0.00"
+      "expect": "812.50"
     },
     {
       "name": "monthly 50000",
@@ -74,7 +74,7 @@
         "taxable": 50000,
         "periods_per_year": 12
       },
-      "expect": "8729.17"
+      "expect": "9979.17"
     }
   ]
 }

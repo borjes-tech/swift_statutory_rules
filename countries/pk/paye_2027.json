@@ -1,0 +1,84 @@
+{
+  "id": "pk.paye.2027",
+  "country": "pk",
+  "kind": "income_tax",
+  "currency": "PKR",
+  "valid_from": "2026-07-01",
+  "source": "UNCONFIRMED, the Finance Bill 2026-27 as reported by Geo, Dawn and Business Recorder on 12-13 June 2026; no page says the Finance Act passed it unchanged, and FBR's own table was not read. Salaried slabs: nil to 600,000; 1% to 1,200,000; 6,000 + 11% to 2,200,000; 116,000 + 20% to 3,200,000; 316,000 + 25% to 4,100,000; 541,000 + 29% to 5,600,000; 976,000 + 32% to 7,000,000; 35% above. The press says the surcharge on salaried staff is abolished. Dawn says income to 1,000,000 keeps a token 1% (the 1% band here runs to 1,200,000, as in 2025-26).",
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "verified": false,
+  "constants": {
+    "brackets": [
+      [
+        600000,
+        0
+      ],
+      [
+        1200000,
+        0.01
+      ],
+      [
+        2200000,
+        0.11
+      ],
+      [
+        3200000,
+        0.2
+      ],
+      [
+        4100000,
+        0.25
+      ],
+      [
+        5600000,
+        0.29
+      ],
+      [
+        7000000,
+        0.32
+      ],
+      [
+        null,
+        0.35
+      ]
+    ],
+    "relief_annual": 0
+  },
+  "tests": [
+    {
+      "name": "monthly 40000",
+      "inputs": {
+        "taxable": 40000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00"
+    },
+    {
+      "name": "monthly 100000",
+      "inputs": {
+        "taxable": 100000,
+        "periods_per_year": 12
+      },
+      "expect": "500.00"
+    },
+    {
+      "name": "monthly 250000",
+      "inputs": {
+        "taxable": 250000,
+        "periods_per_year": 12
+      },
+      "expect": "23000.00"
+    },
+    {
+      "name": "monthly 600000",
+      "inputs": {
+        "taxable": 600000,
+        "periods_per_year": 12
+      },
+      "expect": "124500.00"
+    }
+  ]
+}

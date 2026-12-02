@@ -15,6 +15,9 @@ Two files side by side:
   **verified** (true only once someone has checked every figure against that source), the names it reads,
   its tables, and **tests** with the expected results.
 
+A published pack is never changed: Aether keeps the first copy of an id it sees, so a corrected pack gets a new
+id (`ke.paye.2025` → `ke.paye.2025_r2`).
+
 See `countries/example/` for a complete pack and `schemas/tax_rule.schema.json` for the format.
 
 ## Package for Aether or another consumer

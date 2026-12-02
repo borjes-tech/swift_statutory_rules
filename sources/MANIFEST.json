@@ -172,6 +172,42 @@
       "bytes": 9928,
       "kind": "secondary: French public body's summary of Senegalese contributions as at 1 January 2026",
       "describes": "IPRES, CSS and health-insurance rates and ceilings; not the Senegalese authority"
+    },
+    {
+      "path": "hk/ird_brief_guide_2025_26.pdf",
+      "url": "https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf",
+      "retrieved": "2026-12-02",
+      "sha256": "63f8244dc4ebe49149f20fb053f24b4dc409286bae179853fb0e5b7585e5236d",
+      "bytes": 660636,
+      "kind": "official guide",
+      "describes": "IRD Brief Guide to Salaries Tax 2025/26: progressive bands, standard rate (15% on first 5,000,000, 16% above, from 2024/25), allowances come off income, tax reduction"
+    },
+    {
+      "path": "hk/ird_budget_2026_27_tax_measures.html",
+      "url": "https://www.ird.gov.hk/eng/tax/budget.htm",
+      "retrieved": "2026-12-02",
+      "sha256": "34aa86e582fcfa6cea962cee245ea72b64c7ea3a0d054c05c9763f0e91691b7c",
+      "bytes": 57237,
+      "kind": "official page",
+      "describes": "IRD 2026-27 Budget tax measures: basic allowance 132,000 for 2025/26, 145,000 from 2026/27; says the legislation was passed"
+    },
+    {
+      "path": "id/pmk_168_2023.pdf",
+      "url": "https://jdih.kemenkeu.go.id/api/download/e60a82e0-b218-40f5-9d18-b924aa1e11ce/2023pmkeuangan168.pdf",
+      "retrieved": "2026-12-02",
+      "sha256": "6b06a241f9cd6fc64eacf3ee6b5cc6a8d78571a699d3cb7e039d6e5a56c30858",
+      "bytes": 5374488,
+      "kind": "official regulation",
+      "describes": "PMK 168/2023 (Finance Ministry legal database): biaya jabatan 5% of gross, at most 6,000,000 a year or 500,000 a month; PTKP 54,000,000 for the taxpayer; Pasal 17 rates 5/15/25% in the worked examples; TER monthly method with a December true-up"
+    },
+    {
+      "path": "id/uu_7_2021_wikisource.html",
+      "url": "https://id.wikisource.org/wiki/Undang-Undang_Republik_Indonesia_Nomor_7_Tahun_2021",
+      "retrieved": "2026-12-02",
+      "sha256": "2c0c7ccc07c5ea3b4a9c88a93691064d6e52c619c26b8317325e66d71aa9f467",
+      "bytes": 525763,
+      "kind": "transcription of the statute",
+      "describes": "UU 7/2021 (HPP), Pasal 17(1)(a): 5% to 60,000,000; 15% to 250,000,000; 25% to 500,000,000; 30% to 5,000,000,000; 35% above. Wikisource transcription; the official copy at peraturan.go.id could not be reached"
     }
   ]
 }

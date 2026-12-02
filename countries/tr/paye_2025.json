@@ -4,6 +4,7 @@
   "kind": "income_tax",
   "currency": "TRY",
   "valid_from": "2025-01-01",
+  "valid_to": "2025-12-31",
   "source": "UNCONFIRMED, written from recollection and not yet checked against the source: Turkey wage income tax brackets, 2025 (https://www.gib.gov.tr). Turkey taxes cumulatively through the year; this annualised form is an approximation. The minimum-wage exemption is not modelled.",
   "verified": false,
   "inputs": [

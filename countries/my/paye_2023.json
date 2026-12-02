@@ -1,10 +1,10 @@
 {
-  "id": "my.paye.2023",
+  "id": "my.paye.2023_r2",
   "country": "my",
   "kind": "income_tax",
   "currency": "MYR",
   "valid_from": "2023-01-01",
-  "source": "UNCONFIRMED, written from recollection and not yet checked against the source: Malaysia resident individual rates, LHDN (https://www.hasil.gov.my). Personal relief of 9,000 and other reliefs are not modelled; take them off the taxable amount first. MTD monthly deduction tables differ from this annual calculation.",
+  "source": "UNCONFIRMED, Malaysia resident individual rates for YA2023 to YA2025 as shown by RinggitPlus (13 Mar 2026): nil to 5,000; 1% to 20,000; 3% to 35,000; 6% to 50,000; 11% to 70,000; 19% to 100,000; 25% to 400,000; 26% to 600,000; 28% to 2,000,000; 30% above. Rebate of RM400 when chargeable income is at most RM35,000. LHDN's own table (hasil.gov.my) and the PwC booklet could not be read. Pass chargeable income, that is pay less the RM9,000 individual relief and other reliefs. MTD monthly deduction tables differ from this annual calculation.",
   "verified": false,
   "inputs": [
     "taxable",
@@ -53,9 +53,19 @@
         0.3
       ]
     ],
-    "relief_annual": 0
+    "relief_annual": 0,
+    "rebate": 400,
+    "rebate_limit": 35000
   },
   "tests": [
+    {
+      "name": "monthly 2500",
+      "inputs": {
+        "taxable": 2500,
+        "periods_per_year": 12
+      },
+      "expect": "4.17"
+    },
     {
       "name": "monthly 3000",
       "inputs": {

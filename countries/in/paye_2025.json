@@ -4,6 +4,7 @@
   "kind": "income_tax",
   "currency": "INR",
   "valid_from": "2025-04-01",
+  "valid_to": "2026-03-31",
   "source": "UNCONFIRMED, written from recollection and not yet checked against the source: India new tax regime slabs, FY 2025-26 (https://www.incometax.gov.in). Not modelled: the 75,000 standard deduction (take it off the taxable amount first), the section 87A rebate that makes tax nil up to 1,200,000, surcharge and 4% cess.",
   "verified": false,
   "inputs": [

@@ -1,2 +1,3 @@
-// HK income tax for one period: annualise the taxable pay, apply the bands, less the annual relief (never below zero), share back over the periods.
-max(bracket(taxable * periods_per_year, brackets) - relief_annual, 0) / periods_per_year
+// HK salaries tax for one period: annualise the taxable pay, charge the progressive bands on income less the basic allowance,
+// cap that at the standard rate on income before allowances, share back over the periods.
+min(bracket(max(taxable * periods_per_year - allowance_annual, 0), brackets), bracket(taxable * periods_per_year, standard_brackets)) / periods_per_year
