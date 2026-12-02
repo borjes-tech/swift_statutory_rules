@@ -3,7 +3,7 @@
 
     python3 scripts/pack_zip.py ../aether_software/plugins/hrms/hr_payroll/assets/rule_packs.zip
 
-Only packs with both a `.cel` and a `.json` next to each other are included; stubs are skipped and listed.
+Only packs with both a `.sfl` and a `.json` next to each other are included; stubs are skipped and listed.
 Demonstration packs under `example/` are left out. `sources/MANIFEST.json` goes in too, so a consumer can
 show where each saved document was read (the documents themselves stay here).
 """
@@ -14,14 +14,14 @@ out = pathlib.Path(sys.argv[1])
 out.parent.mkdir(parents=True, exist_ok=True)
 count = 0
 with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as z:
-    for cel in sorted(root.rglob("*.cel")):
-        if cel.relative_to(root).parts[0] == "example":
+    for sfl in sorted(root.rglob("*.sfl")):
+        if sfl.relative_to(root).parts[0] == "example":
             continue  # illustrative figures, never shipped to a payroll
-        meta = cel.with_suffix(".json")
-        if not meta.exists() or cel.stat().st_size == 0:
-            print("skipped (incomplete):", cel.relative_to(root))
+        meta = sfl.with_suffix(".json")
+        if not meta.exists() or sfl.stat().st_size == 0:
+            print("skipped (incomplete):", sfl.relative_to(root))
             continue
-        for f in (cel, meta):
+        for f in (sfl, meta):
             z.write(f, f.relative_to(root).as_posix())
         count += 1
     z.write(root.parent / "sources" / "MANIFEST.json", "sources/MANIFEST.json")
