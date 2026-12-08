@@ -2,7 +2,7 @@
 
 Tax and contribution rules for payroll, written as data and as expressions in a small CEL-style
 language, so a rule can be read, reviewed and tested without reading a program. Built for the
-[Swift Payroll Engine](../swift_payroll_engine) (it runs them; Odoo keeps the same kind of rule as XML
+[Swift Payroll Engine](https://github.com/Dawdaborje/swift_payroll_engine) (it runs them; Odoo keeps the same kind of rule as XML
 inside modules, ERPNext as spreadsheet-like tables).
 
 ## A rule pack

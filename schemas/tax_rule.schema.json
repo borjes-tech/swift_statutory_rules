@@ -17,6 +17,27 @@
     "verified": { "type": "boolean", "description": "True only once someone has checked every figure against `source`." },
     "inputs": { "type": "array", "items": { "type": "string" }, "description": "Names the expression reads besides the constants." },
     "constants": { "type": "object", "description": "Tables and rates. A bracket table is [[upper, rate], ...] ascending, the last upper null." },
+    "options": {
+      "type": "object",
+      "description": "Ways the rule may be worked out (an authority's printed table or the formula, say), by option name. Each choice replaces some of `constants`; whoever uses the pack picks one choice per option, else the default.",
+      "additionalProperties": {
+        "type": "object", "required": ["label", "default", "choices"],
+        "properties": {
+          "label": { "type": "string" }, "default": { "type": "string", "description": "The name of a choice." },
+          "choices": {
+            "type": "object", "minProperties": 1,
+            "additionalProperties": {
+              "type": "object", "required": ["label", "constants"],
+              "properties": {
+                "label": { "type": "string" },
+                "constants": { "type": "object", "description": "Constants of the pack this choice replaces; each must exist in `constants`." },
+                "source_ref": { "type": "string", "description": "Where the source describes this way of working it out." }
+              }
+            }
+          }
+        }
+      }
+    },
     "rounding": {
       "type": "object",
       "properties": { "digits": { "type": "integer", "minimum": 0, "maximum": 8 }, "mode": { "enum": ["half_up", "half_even", "down", "up"] } }
@@ -27,6 +48,7 @@
         "type": "object", "required": ["name", "inputs", "expect"],
         "properties": {
           "name": { "type": "string" }, "inputs": { "type": "object" }, "expect": { "type": "string" },
+          "options": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The choice per option this test runs with; an option it does not name takes its default." },
           "origin": { "enum": ["authority", "secondary", "calculated"], "description": "Where `expect` comes from: a figure or worked example printed by the authority; a third party's example; or worked out from the source's rates by whoever wrote the pack." },
           "source_ref": { "type": "string", "description": "Where in the source the expected value is, or how it differs from it." }
         }
