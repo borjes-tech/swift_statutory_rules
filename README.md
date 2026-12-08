@@ -59,7 +59,7 @@ expression. Incomplete stubs are skipped. To choose another output path, run
 
 ```bash
 cd ../swift_payroll_engine
-cargo run -p swift_payroll_engine -- check-rules ../swift_tax_rules/countries
+cargo run -p swift_payroll_engine -- check-rules ../swift_statutory_rules/countries
 ```
 
 Every pack loads, its expression is parsed, and its tests run; a pack with no tests fails. A pack that is
