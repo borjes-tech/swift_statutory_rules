@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Swift tax rule pack",
-  "description": "The description that sits beside a rule's .cel expression. The expression reads `inputs` and `constants` by name and gives the amount for one pay period.",
+  "description": "The description that sits beside a rule's .sfl expression. The expression reads `inputs` and `constants` by name and gives the amount for one pay period.",
   "type": "object",
   "required": ["id", "country", "kind", "currency", "valid_from", "source", "inputs", "tests"],
   "additionalProperties": false,

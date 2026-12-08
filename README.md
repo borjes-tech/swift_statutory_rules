@@ -1,7 +1,7 @@
 # Swift Tax Rules
 
-Tax and contribution rules for payroll, written as data and as expressions in a small CEL-style
-language, so a rule can be read, reviewed and tested without reading a program. Built for the
+Tax and contribution rules for payroll, written as data and as expressions in SFL, the Swift
+Formula Language, so a rule can be read, reviewed and tested without reading a program. Built for the
 [Swift Payroll Engine](https://github.com/Dawdaborje/swift_payroll_engine) (it runs them; Odoo keeps the same kind of rule as XML
 inside modules, ERPNext as spreadsheet-like tables).
 
@@ -9,7 +9,7 @@ inside modules, ERPNext as spreadsheet-like tables).
 
 Two files side by side:
 
-* `paye_2025.cel` — one expression that gives the amount for **one pay period**. Numbers are exact
+* `paye_2025.sfl` — one expression that gives the amount for **one pay period**. Numbers are exact
   decimals (never binary floating point). `bracket(x, [[upper, rate], ...])` is progressive tax by bands.
 * `paye_2025.json` — what it is: country, kind, validity dates, **source** (the law it follows),
   **verified** (true only once someone has checked every figure against that source), the names it reads,
@@ -23,7 +23,7 @@ See `countries/example/` for a complete pack and `schemas/tax_rule.schema.json` 
 ## Package for Aether or another consumer
 
 Run `just package` to create `build/tax_rule_packs.zip`. The archive preserves the directory layout
-under `countries/` and includes each complete rule pack's `.json` definition and matching `.cel`
+under `countries/` and includes each complete rule pack's `.json` definition and matching `.sfl`
 expression. Incomplete stubs are skipped. To choose another output path, run
 `just package path/to/tax_rule_packs.zip`.
 
@@ -67,4 +67,13 @@ here.
 
 ## Licence
 
-Proprietary. All rights reserved by Börje's Tech; see `LICENSE`. Use requires a written agreement.
+Copyright (c) 2026 Börje's Tech. The rule packs, schemas, scripts and packages in this repository are free
+software under the **GNU Affero General Public License v3.0 or later** (`AGPL-3.0-or-later`); see `LICENSE`.
+If you change them and distribute them, or let people use your modified version over a network, you must
+publish your changes under the same licence.
+
+The documents in `sources/` are saved copies of material from other publishers (tax authorities, gazettes and
+some secondary commentary). They are kept as evidence for the figures in the packs, are **not** covered by this
+licence, and stay under their publishers' own terms.
+
+The rules are **not legal or tax advice**, and most are unverified: see `TO_CONFIRM.md` before using any of them.
