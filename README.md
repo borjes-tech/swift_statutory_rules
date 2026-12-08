@@ -15,6 +15,23 @@ Two files side by side:
   **verified** (true only once someone has checked every figure against that source), the names it reads,
   its tables, and **tests** with the expected results.
 
+### Options: more than one way to work a rule out
+
+Some authorities publish both the rates and a printed table that rounds them (Gambia's PAYE table goes in D5
+rows of monthly pay). A pack can offer both, in `options`; each choice replaces some of the pack's `constants`,
+so the expression and the code reading it know no country:
+
+```json
+"options": { "method": { "label": "How the tax is worked out", "default": "formula", "choices": {
+  "formula": { "label": "Formula: the bands applied to the exact pay", "constants": { "table_step": 0 } },
+  "table":   { "label": "GRA's printed monthly tax table", "constants": { "table_step": 5 },
+               "source_ref": "gm/gra_income_tax_table_2025.pdf" } } } }
+```
+
+Whoever uses the pack picks one choice per option; an option not picked takes its `default`. A choice may only
+set constants the pack already has. A test runs with the choices in its own `options` (`{"method": "table"}`),
+the defaults otherwise. See `countries/gm/paye_2025_r2.json`.
+
 A published pack is never changed: Aether keeps the first copy of an id it sees, so a corrected pack gets a new
 id (`ke.paye.2025` → `ke.paye.2025_r2`).
 
@@ -47,6 +64,11 @@ cargo run -p swift_payroll_engine -- check-rules ../swift_tax_rules/countries
 
 Every pack loads, its expression is parsed, and its tests run; a pack with no tests fails. A pack that is
 not `verified` is reported as such: do not pay anyone with one.
+
+**Not yet:** `check-rules` still looks for `.cel` files, so it loads none since the rename to `.sfl`, and it does
+not apply `options` (it would run a test meant for another choice with the default constants). Until the engine
+catches up, Aether's `hr_payroll` checks every shipped pack, each test under its own choices:
+`cargo test` in `plugins/borjestech/hrms/hr_payroll` after packaging into its `assets/rule_packs.zip`.
 
 ## Countries
 
