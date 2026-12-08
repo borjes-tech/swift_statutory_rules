@@ -62,13 +62,9 @@ cd ../swift_payroll_engine
 cargo run -p swift_payroll_engine -- check-rules ../swift_statutory_rules/countries
 ```
 
-Every pack loads, its expression is parsed, and its tests run; a pack with no tests fails. A pack that is
+Every pack loads, its expression is parsed, and its tests run, each with the `options` it names; a pack with no tests fails. A pack that is
 not `verified` is reported as such: do not pay anyone with one.
 
-**Not yet:** `check-rules` still looks for `.cel` files, so it loads none since the rename to `.sfl`, and it does
-not apply `options` (it would run a test meant for another choice with the default constants). Until the engine
-catches up, Aether's `hr_payroll` checks every shipped pack, each test under its own choices:
-`cargo test` in `plugins/borjestech/hrms/hr_payroll` after packaging into its `assets/rule_packs.zip`.
 
 ## Countries
 
