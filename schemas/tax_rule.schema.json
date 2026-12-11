@@ -38,6 +38,29 @@
         }
       }
     },
+    "reference_tables": {
+      "type": "object",
+      "description": "Tables the authority prints, kept as CSV files beside the pack, by name. The name works like a constant in the expression: lookup(pay, name). Rows run from 0 with no gap and no overlap (each starts 0.01 after the one before).",
+      "additionalProperties": {
+        "type": "object", "required": ["file", "columns"],
+        "properties": {
+          "file": { "type": "string", "description": "The CSV, relative to the pack's folder." },
+          "columns": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3, "description": "The header: from, to, and the value's name." },
+          "source_ref": { "type": "string" },
+          "check": {
+            "type": "object", "required": ["input", "tolerance"],
+            "properties": {
+              "input": { "type": "string", "description": "The pack input that gets each row's upper limit." },
+              "inputs": { "type": "object", "description": "A value for every other input." },
+              "options": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The choice per option the check runs with." },
+              "tolerance": { "type": "string", "description": "The most a row may differ by, as decimal text. Stated by the pack." },
+              "enforce": { "type": "boolean", "description": "Whether the payroll application refuses to approve pay that differs from the table. Default false." },
+              "known_differences": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Rows known to differ, by the row's upper limit, with why." }
+            }
+          }
+        }
+      }
+    },
     "rounding": {
       "type": "object",
       "properties": { "digits": { "type": "integer", "minimum": 0, "maximum": 8 }, "mode": { "enum": ["half_up", "half_even", "down", "up"] } }
