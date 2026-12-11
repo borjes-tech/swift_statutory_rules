@@ -1,0 +1,338 @@
+{
+  "id": "gm.paye.2025_r3",
+  "country": "gm",
+  "kind": "income_tax",
+  "currency": "GMD",
+  "valid_from": "2025-01-01",
+  "source": "Gambia Revenue Authority, Income Tax Table 2025 for monthly and half-monthly paid employees (https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1, read 2026-11-23): the official monthly table supports the annualized bands represented below (0% to D36,000, 5% to D46,000, 10% to D56,000, 15% to D66,000, 20% to D76,000, 25% above). The GRA Employment Income Tax (PAYE) Brochure (https://gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1, PDF created 18 March 2026, read 2026-11-05) says 'No deductions are allowed', so the rate applies to total employment income. The brochure itself says 'as at January 2018'; the official 2025 table confirms the bands, while the 2025 effective date is corroborated by a payroll vendor (Sage says the 2025 Budget speech changed the table effective 01 January 2025; sources/gm/sage_gambia_tax_changes_2025.html) and a Payspace summary. The Finance Acts were not found. An older GRA brochure (https://gra.gm/download-file/8d0cd78a-d217-11ed-9b31-029254d29bb1) shows the superseded D24,000 threshold and bands to 25% above D64,000. The official table's D50,000 monthly row gives D11,333.33; this matches the pack's single rounding, while the PAYE brochure worked example sums rounded lines to D11,333.34. Edition r2 added a choice between this formula and GRA's printed monthly table, whose rows are D5 of monthly pay wide. Edition r3 adds a third choice, `lookup`, that reads the printed table itself (countries/gm/gra_income_tax_table_2025.csv, all 19,401 rows) instead of emulating it, so GRA's own figure comes out in every row, the first taxed row included. The defaults stay with the accountant: which method an employer must use is still to be confirmed with GRA. Checked against all 19,401 rows of gra_income_tax_table_2025.pdf (D0 to D100,000 a month): the table choice matches every row but the first (D3,000.01-3,005.00), where GRA prints 0.25 and the rule gives 0.00. GRA is not consistent at band edges: in that row it charges the band above the edge, in the row from D5,500.01 (D66,000 a year) the band below; no one rule gives both. The table is for monthly pay; it is not checked for half-monthly pay.",
+  "source_files": [
+    "gm/gra_income_tax_table_2025.pdf",
+    "gm/gra_paye_brochure.pdf",
+    "gm/gra_personal_income_tax_brochure_2023.pdf",
+    "gm/sage_gambia_tax_changes_2025.html"
+  ],
+  "verified": true,
+  "inputs": [
+    "taxable",
+    "periods_per_year"
+  ],
+  "constants": {
+    "brackets": [
+      [
+        36000,
+        0
+      ],
+      [
+        46000,
+        0.05
+      ],
+      [
+        56000,
+        0.1
+      ],
+      [
+        66000,
+        0.15
+      ],
+      [
+        76000,
+        0.2
+      ],
+      [
+        null,
+        0.25
+      ]
+    ],
+    "table_step": 0,
+    "use_lookup": false
+  },
+  "tests": [
+    {
+      "name": "monthly 3000: the free threshold",
+      "inputs": {
+        "taxable": 3000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00",
+      "origin": "calculated"
+    },
+    {
+      "name": "monthly 3500: 5% of 6000 a year",
+      "inputs": {
+        "taxable": 3500,
+        "periods_per_year": 12
+      },
+      "expect": "25.00",
+      "origin": "calculated"
+    },
+    {
+      "name": "monthly 6000: 500 + 1000 + 1500 + 1200 a year",
+      "inputs": {
+        "taxable": 6000,
+        "periods_per_year": 12
+      },
+      "expect": "350.00",
+      "origin": "calculated"
+    },
+    {
+      "name": "monthly 50000: GRA's example (D11,333.34 by its rounding)",
+      "inputs": {
+        "taxable": 50000,
+        "periods_per_year": 12
+      },
+      "expect": "11333.33",
+      "origin": "calculated",
+      "source_ref": "GRA's worked example gives 11,333.34 as a sum of rounded lines; one rounding gives 11,333.33"
+    },
+    {
+      "name": "monthly 24812.50: the formula on the exact pay",
+      "inputs": {
+        "taxable": 24812.5,
+        "periods_per_year": 12
+      },
+      "expect": "5036.46",
+      "origin": "calculated"
+    },
+    {
+      "name": "table: monthly 24812.50, row 24,810.01-24,815.00",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 24812.5,
+        "periods_per_year": 12
+      },
+      "expect": "5037.08",
+      "origin": "authority",
+      "source_ref": "gra_income_tax_table_2025.pdf, row 24,810.01-24,815.00"
+    },
+    {
+      "name": "table: monthly 4001, row 4,000.01-4,005.00",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 4001,
+        "periods_per_year": 12
+      },
+      "expect": "58.83",
+      "origin": "authority",
+      "source_ref": "row 4,000.01-4,005.00"
+    },
+    {
+      "name": "table: monthly 3833, a row across the 5% / 10% edge",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 3833,
+        "periods_per_year": 12
+      },
+      "expect": "41.75",
+      "origin": "authority",
+      "source_ref": "row 3,830.01-3,835.00"
+    },
+    {
+      "name": "table: monthly 5502, a row starting on the 15% / 20% edge",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 5502,
+        "periods_per_year": 12
+      },
+      "expect": "250.75",
+      "origin": "authority",
+      "source_ref": "row 5,500.01-5,505.00"
+    },
+    {
+      "name": "table: monthly 6333, a row across the 20% / 25% edge",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 6333,
+        "periods_per_year": 12
+      },
+      "expect": "417.00",
+      "origin": "authority",
+      "source_ref": "row 6,330.01-6,335.00"
+    },
+    {
+      "name": "table: monthly 50000, a row's end",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 50000,
+        "periods_per_year": 12
+      },
+      "expect": "11333.33",
+      "origin": "authority",
+      "source_ref": "row 49,995.01-50,000.00"
+    },
+    {
+      "name": "table: monthly 3002, the first taxed row",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 3002,
+        "periods_per_year": 12
+      },
+      "expect": "0.00",
+      "origin": "calculated",
+      "source_ref": "GRA prints 0.25 for row 3,000.01-3,005.00: the one row the rule does not reproduce (see source)"
+    },
+    {
+      "name": "table: no pay",
+      "options": {
+        "method": "table"
+      },
+      "inputs": {
+        "taxable": 0,
+        "periods_per_year": 12
+      },
+      "expect": "0.00",
+      "origin": "calculated"
+    },
+    {
+      "name": "lookup: the first taxed row, GRA prints 0.25 (the emulation gives 0.00)",
+      "inputs": {
+        "taxable": 3002,
+        "periods_per_year": 12
+      },
+      "expect": "0.25",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      },
+      "source_ref": "gm/gra_income_tax_table_2025.pdf, row 3,000.01-3,005.00"
+    },
+    {
+      "name": "lookup: free threshold",
+      "inputs": {
+        "taxable": 3000,
+        "periods_per_year": 12
+      },
+      "expect": "0.00",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      }
+    },
+    {
+      "name": "lookup: monthly 24812.50, row 24,810.01-24,815.00",
+      "inputs": {
+        "taxable": 24812.5,
+        "periods_per_year": 12
+      },
+      "expect": "5037.08",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      }
+    },
+    {
+      "name": "lookup: monthly 3833, a row across the 5% / 10% edge",
+      "inputs": {
+        "taxable": 3833,
+        "periods_per_year": 12
+      },
+      "expect": "41.75",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      }
+    },
+    {
+      "name": "lookup: monthly 50000, a row's end",
+      "inputs": {
+        "taxable": 50000,
+        "periods_per_year": 12
+      },
+      "expect": "11333.33",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      }
+    },
+    {
+      "name": "lookup: the last row, D100,000",
+      "inputs": {
+        "taxable": 100000,
+        "periods_per_year": 12
+      },
+      "expect": "23833.33",
+      "origin": "authority",
+      "options": {
+        "method": "lookup"
+      }
+    },
+    {
+      "name": "lookup: no pay",
+      "inputs": {
+        "taxable": 0,
+        "periods_per_year": 12
+      },
+      "expect": "0.00",
+      "origin": "calculated",
+      "options": {
+        "method": "lookup"
+      }
+    }
+  ],
+  "options": {
+    "method": {
+      "label": "How the tax is worked out",
+      "default": "formula",
+      "choices": {
+        "formula": {
+          "label": "Formula: the bands applied to the exact pay",
+          "constants": {
+            "table_step": 0
+          }
+        },
+        "table": {
+          "label": "GRA's printed monthly tax table, emulated (rows D5 wide; monthly pay only; differs from the print in one row)",
+          "constants": {
+            "table_step": 5
+          },
+          "source_ref": "gm/gra_income_tax_table_2025.pdf"
+        },
+        "lookup": {
+          "label": "GRA's printed monthly tax table, read row by row (monthly pay only, up to D100,000 a month)",
+          "constants": {
+            "use_lookup": true
+          },
+          "source_ref": "gm/gra_income_tax_table_2025.pdf"
+        }
+      }
+    }
+  },
+  "reference_tables": {
+    "gra_monthly": {
+      "file": "gra_income_tax_table_2025.csv",
+      "columns": [
+        "from",
+        "to",
+        "tax"
+      ],
+      "source_ref": "gm/gra_income_tax_table_2025.pdf",
+      "check": {
+        "input": "taxable",
+        "inputs": {
+          "periods_per_year": 12
+        },
+        "options": {
+          "method": "table"
+        },
+        "tolerance": "0.01",
+        "known_differences": {
+          "3005.00": "GRA prints 0.25 for D3,000.01-3,005.00; the band emulation gives 0.00 (GRA charges the band above the edge here and the band below at D5,500.01). The lookup choice returns GRA's 0.25."
+        },
+        "enforce": false
+      }
+    }
+  }
+}

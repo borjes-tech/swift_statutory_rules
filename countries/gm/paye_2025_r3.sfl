@@ -1,0 +1,18 @@
+// Gambia employment income tax (PAYE) for one period. GRA: no deductions are allowed, so `taxable` is the total
+// employment income of the period.
+// use_lookup (the `lookup` choice): GRA's printed monthly table read row by row, so its own figure comes out in every
+//   row. Monthly pay only, and refused above the table's last row (D100,000 a month) rather than returning that row.
+// table_step = 0, the formula: annualise the pay, apply the bands, share back over the periods.
+// table_step > 0, GRA's printed monthly table emulated: its rows are `table_step` wide, and a row's tax is the bands'
+// tax where the row starts (the pay rounded up to its row's end, less one row, annualised) plus the rest of the row at
+// the rate in force there. That reproduces every row of the 2025 table but the first taxed one (see the pack's tests).
+use_lookup
+  ? (periods_per_year != 12
+      ? fail("the printed table is for monthly pay: choose the formula for other pay periods")
+      : lookup(taxable, gra_monthly))
+  : table_step > 0
+    ? (bracket((ceil(taxable / table_step) - 1) * table_step * periods_per_year, brackets)
+       + (bracket((ceil(taxable / table_step) - 1) * table_step * periods_per_year, brackets)
+          - bracket((ceil(taxable / table_step) - 1) * table_step * periods_per_year - 0.01, brackets)) * 100 * table_step * periods_per_year)
+      / periods_per_year
+    : bracket(taxable * periods_per_year, brackets) / periods_per_year
